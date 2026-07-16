@@ -8,6 +8,8 @@ export default function Header() {
   const { locale, setLocale, t } = useLanguage();
 
   const navLinks = [
+    { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
     { href: "#stack", label: t.nav.stack },
     { href: "#projects", label: t.nav.projects },
     { href: "#contact", label: t.nav.contact },
