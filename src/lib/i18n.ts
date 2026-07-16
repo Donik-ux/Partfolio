@@ -25,10 +25,20 @@ export type Dictionary = {
     intro: string;
     points: { title: string; desc: string }[];
   };
+  process: {
+    eyebrow: string;
+    heading: string;
+    steps: { title: string; desc: string }[];
+  };
   experience: {
     eyebrow: string;
     heading: string;
     items: { period: string; title: string; desc: string }[];
+  };
+  now: {
+    eyebrow: string;
+    heading: string;
+    body: string;
   };
   skills: {
     eyebrow: string;
@@ -46,7 +56,12 @@ export type Dictionary = {
     }[];
     repoHeading: string;
     repoLink: string;
-    repos: { name: string; desc: string }[];
+    repos: { name: string; desc: string; href: string }[];
+  };
+  faq: {
+    eyebrow: string;
+    heading: string;
+    items: { q: string; a: string }[];
   };
   contact: {
     status: string;
@@ -65,7 +80,16 @@ const SKILL_GROUPS_BASE = [
   { role: "Mobile", items: ["Android Studio"] },
 ];
 
-const REPOS_BASE = ["TG_BOT", "Pandik", "Savdo", "Blink", "Topex-Globol", "1pro / 2pro / 3PRO"];
+const REPOS_BASE = [
+  { name: "TG_BOT", href: "https://github.com/Donik-ux/TG_BOT" },
+  { name: "Pandik", href: "https://github.com/Donik-ux/Pandik" },
+  { name: "Savdo", href: "https://savdo-ochre.vercel.app" },
+  { name: "Blink", href: "https://github.com/Donik-ux/blink" },
+  { name: "Topex-Globol", href: "https://github.com/Donik-ux/Topex-Globol" },
+  { name: "1pro", href: "https://1pro-xi.vercel.app" },
+  { name: "2pro", href: "https://2pro-silk.vercel.app" },
+  { name: "3PRO", href: "https://github.com/Donik-ux/3PRO" },
+];
 
 export const dictionaries: Record<Locale, Dictionary> = {
   ru: {
@@ -110,6 +134,28 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    process: {
+      eyebrow: "Как я работаю",
+      heading: "Процесс работы над задачей",
+      steps: [
+        {
+          title: "Разбираю задачу",
+          desc: "Прежде чем писать код, уточняю, что должно получиться на выходе — это экономит время всем.",
+        },
+        {
+          title: "Работаю самостоятельно",
+          desc: "Не нужно расписывать каждый шаг — беру задачу и веду её сам от начала до конца.",
+        },
+        {
+          title: "Показываю прогресс",
+          desc: "Деплою рабочую версию по ходу работы, а не жду финала — так проще ловить несостыковки рано.",
+        },
+        {
+          title: "Остаюсь на связи",
+          desc: "Быстрее всего отвечаю в Telegram — не пропадаю посреди задачи.",
+        },
+      ],
+    },
     experience: {
       eyebrow: "Опыт",
       heading: "Путь с 2023 года",
@@ -136,6 +182,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    now: {
+      eyebrow: "Сейчас",
+      heading: "Что изучаю прямо сейчас",
+      body: "Углубляю бэкенд — перехожу от простых CRUD к продуманным схемам данных, работе с SQL и архитектуре приложений.",
+    },
     skills: {
       eyebrow: "Стек",
       groups: SKILL_GROUPS_BASE,
@@ -161,15 +212,39 @@ export const dictionaries: Record<Locale, Dictionary> = {
           linkLabel: "400-mu.vercel.app",
         },
       ],
-      repoHeading: "Ещё 10+ репозиториев",
+      repoHeading: "Ещё репозитории на GitHub",
       repoLink: "github.com/Donik-ux",
       repos: [
-        { name: REPOS_BASE[0], desc: "Telegram-бот на Python" },
-        { name: REPOS_BASE[1], desc: "Python-проект / бот" },
-        { name: REPOS_BASE[2], desc: "Приложение на TypeScript" },
-        { name: REPOS_BASE[3], desc: "Веб-проект на React" },
-        { name: REPOS_BASE[4], desc: "Вариант сайта техникума" },
-        { name: REPOS_BASE[5], desc: "Учебные HTML/CSS/JS проекты" },
+        { name: REPOS_BASE[0].name, desc: "Telegram-бот на Python", href: REPOS_BASE[0].href },
+        { name: REPOS_BASE[1].name, desc: "Python-проект / бот", href: REPOS_BASE[1].href },
+        { name: REPOS_BASE[2].name, desc: "Приложение на TypeScript — живой деплой", href: REPOS_BASE[2].href },
+        { name: REPOS_BASE[3].name, desc: "Веб-проект на React", href: REPOS_BASE[3].href },
+        { name: REPOS_BASE[4].name, desc: "Вариант сайта техникума", href: REPOS_BASE[4].href },
+        { name: REPOS_BASE[5].name, desc: "Учебный HTML/CSS проект — живой деплой", href: REPOS_BASE[5].href },
+        { name: REPOS_BASE[6].name, desc: "Учебный HTML/CSS проект — живой деплой", href: REPOS_BASE[6].href },
+        { name: REPOS_BASE[7].name, desc: "Учебный HTML/CSS/JS проект", href: REPOS_BASE[7].href },
+      ],
+    },
+    faq: {
+      eyebrow: "FAQ",
+      heading: "Частые вопросы",
+      items: [
+        {
+          q: "Какой формат работы ищешь?",
+          a: "Постоянную работу в команде или долгосрочные проекты на фрилансе — разовые мелкие задачи не мой профиль.",
+        },
+        {
+          q: "На чём пишешь чаще всего?",
+          a: "Фронтенд — React/Next.js и TypeScript, бэкенд — Node.js, Python и SQL. Стек подбираю под задачу, а не наоборот.",
+        },
+        {
+          q: "Можно посмотреть код?",
+          a: "Да, все проекты и репозитории открыты на GitHub — ссылка в шапке сайта.",
+        },
+        {
+          q: "Как быстрее всего связаться?",
+          a: "Telegram — там отвечаю быстрее всего.",
+        },
       ],
     },
     contact: {
@@ -224,6 +299,28 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    process: {
+      eyebrow: "Qanday ishlayman",
+      heading: "Vazifa ustida ishlash jarayoni",
+      steps: [
+        {
+          title: "Vazifani tahlil qilaman",
+          desc: "Kod yozishdan oldin natija qanday bo'lishi kerakligini aniqlashtiraman — bu hammaning vaqtini tejaydi.",
+        },
+        {
+          title: "Mustaqil ishlayman",
+          desc: "Har bir qadamni yozib berish shart emas — vazifani o'zim boshidan oxirigacha olib boraman.",
+        },
+        {
+          title: "Jarayonni ko'rsataman",
+          desc: "Ish davomida ishlayotgan versiyani deploy qilaman, oxirigacha kutmayman — shunday nomuvofiqliklarni erta topish oson.",
+        },
+        {
+          title: "Aloqada bo'laman",
+          desc: "Eng tez Telegram orqali javob beraman — vazifa o'rtasida g'oyib bo'lmayman.",
+        },
+      ],
+    },
     experience: {
       eyebrow: "Tajriba",
       heading: "2023 yildan buyon yo'l",
@@ -250,6 +347,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    now: {
+      eyebrow: "Hozir",
+      heading: "Hozir nimani o'rganyapman",
+      body: "Backendni chuqurlashtiryapman — oddiy CRUD'dan SQL bilan puxta ishlash va ilova arxitekturasiga o'tyapman.",
+    },
     skills: {
       eyebrow: "Stek",
       groups: SKILL_GROUPS_BASE,
@@ -275,15 +377,39 @@ export const dictionaries: Record<Locale, Dictionary> = {
           linkLabel: "400-mu.vercel.app",
         },
       ],
-      repoHeading: "Yana 10+ repozitoriy",
+      repoHeading: "Yana GitHub'dagi repozitoriylar",
       repoLink: "github.com/Donik-ux",
       repos: [
-        { name: REPOS_BASE[0], desc: "Python'da Telegram-bot" },
-        { name: REPOS_BASE[1], desc: "Python loyihasi / bot" },
-        { name: REPOS_BASE[2], desc: "TypeScript'da ilova" },
-        { name: REPOS_BASE[3], desc: "React'da veb-loyiha" },
-        { name: REPOS_BASE[4], desc: "Texnikum saytining varianti" },
-        { name: REPOS_BASE[5], desc: "O'quv HTML/CSS/JS loyihalari" },
+        { name: REPOS_BASE[0].name, desc: "Python'da Telegram-bot", href: REPOS_BASE[0].href },
+        { name: REPOS_BASE[1].name, desc: "Python loyihasi / bot", href: REPOS_BASE[1].href },
+        { name: REPOS_BASE[2].name, desc: "TypeScript'da ilova — jonli versiya", href: REPOS_BASE[2].href },
+        { name: REPOS_BASE[3].name, desc: "React'da veb-loyiha", href: REPOS_BASE[3].href },
+        { name: REPOS_BASE[4].name, desc: "Texnikum saytining varianti", href: REPOS_BASE[4].href },
+        { name: REPOS_BASE[5].name, desc: "O'quv HTML/CSS loyihasi — jonli versiya", href: REPOS_BASE[5].href },
+        { name: REPOS_BASE[6].name, desc: "O'quv HTML/CSS loyihasi — jonli versiya", href: REPOS_BASE[6].href },
+        { name: REPOS_BASE[7].name, desc: "O'quv HTML/CSS/JS loyihasi", href: REPOS_BASE[7].href },
+      ],
+    },
+    faq: {
+      eyebrow: "FAQ",
+      heading: "Ko'p beriladigan savollar",
+      items: [
+        {
+          q: "Qanday ish formatini qidiryapsan?",
+          a: "Jamoada doimiy ish yoki frilansda uzoq muddatli loyihalar — bir martalik mayda vazifalar mening profilim emas.",
+        },
+        {
+          q: "Ko'proq nimada yozasan?",
+          a: "Frontend — React/Next.js va TypeScript, backend — Node.js, Python va SQL. Stekni vazifaga qarab tanlayman.",
+        },
+        {
+          q: "Kodni ko'rish mumkinmi?",
+          a: "Ha, barcha loyihalar va repozitoriylar GitHub'da ochiq — havola sayt yuqorisida.",
+        },
+        {
+          q: "Eng tez qanday bog'lanish mumkin?",
+          a: "Telegram — u yerda eng tez javob beraman.",
+        },
       ],
     },
     contact: {
@@ -338,6 +464,28 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    process: {
+      eyebrow: "How I work",
+      heading: "My process on a task",
+      steps: [
+        {
+          title: "I scope the task",
+          desc: "Before writing code, I clarify what the end result should look like — saves everyone time.",
+        },
+        {
+          title: "I work independently",
+          desc: "No need to spell out every step — I take a task from start to finish myself.",
+        },
+        {
+          title: "I show progress",
+          desc: "I deploy a working version as I go instead of waiting until the end — easier to catch mismatches early.",
+        },
+        {
+          title: "I stay reachable",
+          desc: "I respond fastest on Telegram — I don't disappear mid-task.",
+        },
+      ],
+    },
     experience: {
       eyebrow: "Experience",
       heading: "The road since 2023",
@@ -364,6 +512,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
+    now: {
+      eyebrow: "Right now",
+      heading: "What I'm learning right now",
+      body: "Going deeper on the backend — moving from simple CRUD to real data modeling, SQL, and application architecture.",
+    },
     skills: {
       eyebrow: "Stack",
       groups: SKILL_GROUPS_BASE,
@@ -389,15 +542,39 @@ export const dictionaries: Record<Locale, Dictionary> = {
           linkLabel: "400-mu.vercel.app",
         },
       ],
-      repoHeading: "10+ more repositories",
+      repoHeading: "More repositories on GitHub",
       repoLink: "github.com/Donik-ux",
       repos: [
-        { name: REPOS_BASE[0], desc: "Telegram bot in Python" },
-        { name: REPOS_BASE[1], desc: "Python project / bot" },
-        { name: REPOS_BASE[2], desc: "TypeScript application" },
-        { name: REPOS_BASE[3], desc: "React web project" },
-        { name: REPOS_BASE[4], desc: "Alternate version of the college site" },
-        { name: REPOS_BASE[5], desc: "HTML/CSS/JS practice projects" },
+        { name: REPOS_BASE[0].name, desc: "Telegram bot in Python", href: REPOS_BASE[0].href },
+        { name: REPOS_BASE[1].name, desc: "Python project / bot", href: REPOS_BASE[1].href },
+        { name: REPOS_BASE[2].name, desc: "TypeScript app — live deploy", href: REPOS_BASE[2].href },
+        { name: REPOS_BASE[3].name, desc: "React web project", href: REPOS_BASE[3].href },
+        { name: REPOS_BASE[4].name, desc: "Alternate version of the college site", href: REPOS_BASE[4].href },
+        { name: REPOS_BASE[5].name, desc: "HTML/CSS practice project — live deploy", href: REPOS_BASE[5].href },
+        { name: REPOS_BASE[6].name, desc: "HTML/CSS practice project — live deploy", href: REPOS_BASE[6].href },
+        { name: REPOS_BASE[7].name, desc: "HTML/CSS/JS practice project", href: REPOS_BASE[7].href },
+      ],
+    },
+    faq: {
+      eyebrow: "FAQ",
+      heading: "Frequently asked questions",
+      items: [
+        {
+          q: "What kind of work are you looking for?",
+          a: "Full-time on a team, or long-term freelance projects — one-off small tasks aren't really my thing.",
+        },
+        {
+          q: "What do you build with most?",
+          a: "Frontend — React/Next.js and TypeScript, backend — Node.js, Python and SQL. I pick the stack for the task, not the other way around.",
+        },
+        {
+          q: "Can I see the code?",
+          a: "Yes, all projects and repos are public on GitHub — link's in the header.",
+        },
+        {
+          q: "What's the fastest way to reach you?",
+          a: "Telegram — I respond fastest there.",
+        },
       ],
     },
     contact: {

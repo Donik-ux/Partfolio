@@ -61,13 +61,18 @@ export default function Projects() {
         </div>
         <div className="mt-4 divide-y divide-line border-y border-line font-mono text-[13px]">
           {t.projects.repos.map((repo) => (
-            <div
+            <a
               key={repo.name}
-              className="flex items-center justify-between gap-4 py-2.5 text-ink"
+              href={repo.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center justify-between gap-4 py-2.5 text-ink transition-colors hover:text-signal"
             >
               <span>{repo.name}</span>
-              <span className="text-ink-muted">{repo.desc}</span>
-            </div>
+              <span className="text-ink-muted transition-colors group-hover:text-signal">
+                {repo.desc}
+              </span>
+            </a>
           ))}
         </div>
       </div>
