@@ -9,23 +9,47 @@ import Projects from "@/components/Projects";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+import Stats from "@/components/Stats";
+import BackToTop from "@/components/BackToTop";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <ScrollProgress />
       <Header />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero />
-        <About />
-        <HowIWork />
-        <Experience />
-        <NowLearning />
-        <Skills />
-        <Projects />
-        <Faq />
-        <Contact />
+        <Stats />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <HowIWork />
+        </Reveal>
+        <Reveal>
+          <Experience />
+        </Reveal>
+        <Reveal>
+          <NowLearning />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Projects />
+        </Reveal>
+        <Reveal>
+          <Faq />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

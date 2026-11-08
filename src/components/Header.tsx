@@ -1,11 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { LOCALES } from "@/lib/i18n";
-import { GitHubIcon, TelegramIcon } from "./icons";
+import { TelegramIcon } from "./icons";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const { locale, setLocale, t } = useLanguage();
+
+  const [active, setActive] = useState("");
 
   const navLinks = [
     { href: "#about", label: t.nav.about },
@@ -14,6 +18,21 @@ export default function Header() {
     { href: "#projects", label: t.nav.projects },
     { href: "#contact", label: t.nav.contact },
   ];
+
+  useEffect(() => {
+    const ids = ["about", "experience", "stack", "projects", "contact"];
+    const onScroll = () => {
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur">
@@ -29,7 +48,10 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-ink"
+              aria-current={active === link.href.slice(1) ? "location" : undefined}
+              className={`transition-colors hover:text-ink ${
+                active === link.href.slice(1) ? "text-ink" : ""
+              }`}
             >
               {link.label}
             </a>
@@ -55,15 +77,7 @@ export default function Header() {
               </span>
             ))}
           </div>
-          <a
-            href="https://github.com/Donik-ux"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="text-ink-muted transition-colors hover:text-ink"
-          >
-            <GitHubIcon className="size-[18px]" />
-          </a>
+          <ThemeToggle />
           <a
             href="https://t.me/noo_neeme1"
             target="_blank"
@@ -75,6 +89,19 @@ export default function Header() {
           </a>
         </div>
       </div>
+      <nav className="flex gap-6 overflow-x-auto border-t border-line px-6 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-ink-muted sm:hidden">
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className={`shrink-0 transition-colors hover:text-ink ${
+              active === link.href.slice(1) ? "text-ink" : ""
+            }`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }

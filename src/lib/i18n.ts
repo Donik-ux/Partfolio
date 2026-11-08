@@ -16,9 +16,9 @@ export type Dictionary = {
     body: string;
     ctaProjects: string;
     ctaTelegram: string;
-    ctaGithub: string;
   };
   plate: { name: string; location: string; status: string };
+  stats: string[];
   about: {
     eyebrow: string;
     heading: string;
@@ -54,9 +54,6 @@ export type Dictionary = {
       href: string;
       linkLabel: string;
     }[];
-    repoHeading: string;
-    repoLink: string;
-    repos: { name: string; desc: string; href: string }[];
   };
   faq: {
     eyebrow: string;
@@ -68,7 +65,6 @@ export type Dictionary = {
     heading: string;
     body: string;
     telegram: string;
-    github: string;
   };
   footer: string;
   chooserPrompt: string;
@@ -80,29 +76,18 @@ const SKILL_GROUPS_BASE = [
   { role: "Mobile", items: ["Android Studio"] },
 ];
 
-const REPOS_BASE = [
-  { name: "TG_BOT", href: "https://github.com/Donik-ux/TG_BOT" },
-  { name: "Pandik", href: "https://github.com/Donik-ux/Pandik" },
-  { name: "Savdo", href: "https://savdo-ochre.vercel.app" },
-  { name: "Blink", href: "https://github.com/Donik-ux/blink" },
-  { name: "Topex-Globol", href: "https://github.com/Donik-ux/Topex-Globol" },
-  { name: "1pro", href: "https://1pro-xi.vercel.app" },
-  { name: "2pro", href: "https://2pro-silk.vercel.app" },
-  { name: "3PRO", href: "https://github.com/Donik-ux/3PRO" },
-];
-
 export const dictionaries: Record<Locale, Dictionary> = {
   ru: {
     nav: { about: "Обо мне", experience: "Опыт", stack: "Стек", projects: "Проекты", contact: "Контакты" },
     hero: {
       eyebrow: "FULL-STACK ИНЖЕНЕР — ТАШКЕНТ, УЗБЕКИСТАН",
       headline: "Строю интерфейсы, бэкенды и ботов, которые доходят до продакшена.",
-      body: "Делаю сайты, веб-приложения и Telegram-ботов — от вёрстки до бэкенда на Node.js и Python. Один проект уже в проде и в индексе Google, ещё 10+ репозиториев и ботов — на GitHub.",
+      body: "Делаю сайты, веб-приложения и Telegram-ботов — от вёрстки до бэкенда на Node.js и Python. Несколько проектов уже в проде.",
       ctaProjects: "Смотреть проекты",
       ctaTelegram: "Telegram",
-      ctaGithub: "GitHub",
     },
     plate: { name: "Дониёр — инженер", location: "Ташкент, Узбекистан", status: "Открыт для работы" },
+    stats: ["проекта в проде", "языка у сайта", "год начала практики"],
     about: {
       eyebrow: "Почему я",
       heading: "Почему стоит взять меня в команду",
@@ -173,12 +158,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           period: "2024–2025",
           title: "Расширение стека",
-          desc: "Backend на Node.js, Python и SQL, Telegram-боты, интеграции с AI. MAFTRAVEL — сервис планирования путешествий на Next.js, задеплоен на Vercel.",
+          desc: "Backend на Node.js, Python и SQL, Telegram-боты, интеграции с AI. MAFTRAVEL — сервис планирования путешествий на Next.js, сайт проиндексирован в Google.",
         },
         {
           period: "Сейчас",
           title: "В поиске команды",
-          desc: "10+ репозиториев на GitHub, несколько проектов в проде. Ищу постоянную работу или долгосрочные проекты.",
+          desc: "Несколько проектов в проде. Ищу постоянную работу или долгосрочные проекты.",
         },
       ],
     },
@@ -206,23 +191,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "MAFTRAVEL",
           description:
-            "AI Trip Studio — сервис планирования путешествий: подбор авиабилетов и туров с помощью ИИ. Задеплоен на Vercel.",
+            "AI Trip Studio — сервис планирования путешествий: подбор авиабилетов и туров с помощью ИИ. Сайт уже проиндексирован в Google.",
           tags: ["Next.js", "React", "Vercel"],
-          href: "https://400-mu.vercel.app/login",
-          linkLabel: "400-mu.vercel.app",
+          href: "https://www.maftravel.com/",
+          linkLabel: "www.maftravel.com",
         },
-      ],
-      repoHeading: "Ещё репозитории на GitHub",
-      repoLink: "github.com/Donik-ux",
-      repos: [
-        { name: REPOS_BASE[0].name, desc: "Telegram-бот на Python", href: REPOS_BASE[0].href },
-        { name: REPOS_BASE[1].name, desc: "Python-проект / бот", href: REPOS_BASE[1].href },
-        { name: REPOS_BASE[2].name, desc: "Приложение на TypeScript — живой деплой", href: REPOS_BASE[2].href },
-        { name: REPOS_BASE[3].name, desc: "Веб-проект на React", href: REPOS_BASE[3].href },
-        { name: REPOS_BASE[4].name, desc: "Вариант сайта техникума", href: REPOS_BASE[4].href },
-        { name: REPOS_BASE[5].name, desc: "Учебный HTML/CSS проект — живой деплой", href: REPOS_BASE[5].href },
-        { name: REPOS_BASE[6].name, desc: "Учебный HTML/CSS проект — живой деплой", href: REPOS_BASE[6].href },
-        { name: REPOS_BASE[7].name, desc: "Учебный HTML/CSS/JS проект", href: REPOS_BASE[7].href },
+        {
+          title: "UzMU — Sirojiddinov",
+          description: "Сайт Сирожиддинова (UzMU). Живой проект.",
+          tags: [],
+          href: "https://uzmu-sirojiddinov.uz/",
+          linkLabel: "uzmu-sirojiddinov.uz",
+        },
+        {
+          title: "Zafar Fatkhullaev",
+          description: "Личный сайт Zafar Fatkhullaev — CEO компании Vertex и frontend-разработчика: проекты, навыки и контакты.",
+          tags: [],
+          href: "https://zafarvertex.uz/",
+          linkLabel: "zafarvertex.uz",
+        },
       ],
     },
     faq: {
@@ -238,10 +225,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
           a: "Фронтенд — React/Next.js и TypeScript, бэкенд — Node.js, Python и SQL. Стек подбираю под задачу, а не наоборот.",
         },
         {
-          q: "Можно посмотреть код?",
-          a: "Да, все проекты и репозитории открыты на GitHub — ссылка в шапке сайта.",
-        },
-        {
           q: "Как быстрее всего связаться?",
           a: "Telegram — там отвечаю быстрее всего.",
         },
@@ -252,7 +235,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       heading: "Давай работать вместе",
       body: "Открыт для проектов и предложений — пишите в Telegram, там отвечаю быстрее всего.",
       telegram: "@noo_neeme1",
-      github: "Donik-ux",
     },
     footer: "Дониёр — Next.js · Tailwind CSS",
     chooserPrompt: "Выберите язык / Tilni tanlang / Choose language",
@@ -262,12 +244,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       eyebrow: "FULL-STACK MUHANDIS — TOSHKENT, OʻZBEKISTON",
       headline: "Productiongacha yetadigan interfeys, backend va botlar quraman.",
-      body: "Saytlar, veb-ilovalar va Telegram-botlar yarataman — HTML/CSS dan Node.js va Python backendigacha. Bitta loyiha allaqachon productionda va Google indeksida, yana 10+ repozitoriy va botlar — GitHub'da.",
+      body: "Saytlar, veb-ilovalar va Telegram-botlar yarataman — HTML/CSS dan Node.js va Python backendigacha. Bir nechta loyiha allaqachon productionda.",
       ctaProjects: "Loyihalarni ko'rish",
       ctaTelegram: "Telegram",
-      ctaGithub: "GitHub",
     },
     plate: { name: "Doniyor — muhandis", location: "Toshkent, Oʻzbekiston", status: "Ishga ochiq" },
+    stats: ["ta jonli loyiha", "ta sayt tili", "amaliyot boshlangan yil"],
     about: {
       eyebrow: "Nega men",
       heading: "Nega meni jamoaga olish kerak",
@@ -338,12 +320,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           period: "2024–2025",
           title: "Stekni kengaytirish",
-          desc: "Node.js, Python va SQL'da backend, Telegram-botlar, AI integratsiyalari. MAFTRAVEL — Next.js'da qurilgan sayohat rejalashtirish xizmati, Vercel'da joylashtirilgan.",
+          desc: "Node.js, Python va SQL'da backend, Telegram-botlar, AI integratsiyalari. MAFTRAVEL — Next.js'da qurilgan sayohat rejalashtirish xizmati, sayt Google'da indekslangan.",
         },
         {
           period: "Hozir",
           title: "Jamoa qidiryapman",
-          desc: "GitHub'da 10+ repozitoriy, bir nechta loyiha productionda. Doimiy ish yoki uzoq muddatli loyihalar qidiryapman.",
+          desc: "Bir nechta loyiha productionda. Doimiy ish yoki uzoq muddatli loyihalar qidiryapman.",
         },
       ],
     },
@@ -371,23 +353,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "MAFTRAVEL",
           description:
-            "AI Trip Studio — sayohatlarni AI yordamida rejalashtirish xizmati: chipta va turlarni tanlash. Vercel'da joylashtirilgan.",
+            "AI Trip Studio — sayohatlarni AI yordamida rejalashtirish xizmati: chipta va turlarni tanlash. Sayt Google'da indekslangan.",
           tags: ["Next.js", "React", "Vercel"],
-          href: "https://400-mu.vercel.app/login",
-          linkLabel: "400-mu.vercel.app",
+          href: "https://www.maftravel.com/",
+          linkLabel: "www.maftravel.com",
         },
-      ],
-      repoHeading: "Yana GitHub'dagi repozitoriylar",
-      repoLink: "github.com/Donik-ux",
-      repos: [
-        { name: REPOS_BASE[0].name, desc: "Python'da Telegram-bot", href: REPOS_BASE[0].href },
-        { name: REPOS_BASE[1].name, desc: "Python loyihasi / bot", href: REPOS_BASE[1].href },
-        { name: REPOS_BASE[2].name, desc: "TypeScript'da ilova — jonli versiya", href: REPOS_BASE[2].href },
-        { name: REPOS_BASE[3].name, desc: "React'da veb-loyiha", href: REPOS_BASE[3].href },
-        { name: REPOS_BASE[4].name, desc: "Texnikum saytining varianti", href: REPOS_BASE[4].href },
-        { name: REPOS_BASE[5].name, desc: "O'quv HTML/CSS loyihasi — jonli versiya", href: REPOS_BASE[5].href },
-        { name: REPOS_BASE[6].name, desc: "O'quv HTML/CSS loyihasi — jonli versiya", href: REPOS_BASE[6].href },
-        { name: REPOS_BASE[7].name, desc: "O'quv HTML/CSS/JS loyihasi", href: REPOS_BASE[7].href },
+        {
+          title: "UzMU — Sirojiddinov",
+          description: "Sirojiddinov (UzMU) sayti. Jonli loyiha.",
+          tags: [],
+          href: "https://uzmu-sirojiddinov.uz/",
+          linkLabel: "uzmu-sirojiddinov.uz",
+        },
+        {
+          title: "Zafar Fatkhullaev",
+          description: "Zafar Fatkhullaev shaxsiy sayti — Vertex kompaniyasi CEO'si va frontend dasturchi: loyihalar, ko'nikmalar va aloqa.",
+          tags: [],
+          href: "https://zafarvertex.uz/",
+          linkLabel: "zafarvertex.uz",
+        },
       ],
     },
     faq: {
@@ -403,10 +387,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
           a: "Frontend — React/Next.js va TypeScript, backend — Node.js, Python va SQL. Stekni vazifaga qarab tanlayman.",
         },
         {
-          q: "Kodni ko'rish mumkinmi?",
-          a: "Ha, barcha loyihalar va repozitoriylar GitHub'da ochiq — havola sayt yuqorisida.",
-        },
-        {
           q: "Eng tez qanday bog'lanish mumkin?",
           a: "Telegram — u yerda eng tez javob beraman.",
         },
@@ -417,7 +397,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       heading: "Keling, birga ishlaylik",
       body: "Loyihalar va takliflar uchun ochiqman — eng tez Telegram orqali javob beraman.",
       telegram: "@noo_neeme1",
-      github: "Donik-ux",
     },
     footer: "Doniyor — Next.js · Tailwind CSS",
     chooserPrompt: "Выберите язык / Tilni tanlang / Choose language",
@@ -427,12 +406,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       eyebrow: "FULL-STACK ENGINEER — TASHKENT, UZBEKISTAN",
       headline: "I build interfaces, backends and bots that make it to production.",
-      body: "I build websites, web apps and Telegram bots — from markup to backends in Node.js and Python. One project is already live and indexed on Google, with 10+ more repos and bots on GitHub.",
+      body: "I build websites, web apps and Telegram bots — from markup to backends in Node.js and Python. Several projects are already live.",
       ctaProjects: "View projects",
       ctaTelegram: "Telegram",
-      ctaGithub: "GitHub",
     },
     plate: { name: "Doniyor — engineer", location: "Tashkent, Uzbekistan", status: "Open to work" },
+    stats: ["live projects", "site languages", "practice since"],
     about: {
       eyebrow: "Why me",
       heading: "Why I'm worth adding to your team",
@@ -503,12 +482,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           period: "2024–2025",
           title: "Growing the stack",
-          desc: "Backend work in Node.js, Python and SQL, Telegram bots, AI integrations. MAFTRAVEL — an AI trip-planning service built with Next.js, deployed on Vercel.",
+          desc: "Backend work in Node.js, Python and SQL, Telegram bots, AI integrations. MAFTRAVEL — an AI trip-planning service built with Next.js, indexed by Google.",
         },
         {
           period: "Now",
           title: "Looking for a team",
-          desc: "10+ repos on GitHub, several projects live in production. Looking for full-time work or long-term projects.",
+          desc: "Several projects live in production. Looking for full-time work or long-term projects.",
         },
       ],
     },
@@ -536,23 +515,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "MAFTRAVEL",
           description:
-            "AI Trip Studio — a travel planning service: AI-assisted flight and tour selection. Deployed on Vercel.",
+            "AI Trip Studio — a travel planning service: AI-assisted flight and tour selection. The site is indexed by Google.",
           tags: ["Next.js", "React", "Vercel"],
-          href: "https://400-mu.vercel.app/login",
-          linkLabel: "400-mu.vercel.app",
+          href: "https://www.maftravel.com/",
+          linkLabel: "www.maftravel.com",
         },
-      ],
-      repoHeading: "More repositories on GitHub",
-      repoLink: "github.com/Donik-ux",
-      repos: [
-        { name: REPOS_BASE[0].name, desc: "Telegram bot in Python", href: REPOS_BASE[0].href },
-        { name: REPOS_BASE[1].name, desc: "Python project / bot", href: REPOS_BASE[1].href },
-        { name: REPOS_BASE[2].name, desc: "TypeScript app — live deploy", href: REPOS_BASE[2].href },
-        { name: REPOS_BASE[3].name, desc: "React web project", href: REPOS_BASE[3].href },
-        { name: REPOS_BASE[4].name, desc: "Alternate version of the college site", href: REPOS_BASE[4].href },
-        { name: REPOS_BASE[5].name, desc: "HTML/CSS practice project — live deploy", href: REPOS_BASE[5].href },
-        { name: REPOS_BASE[6].name, desc: "HTML/CSS practice project — live deploy", href: REPOS_BASE[6].href },
-        { name: REPOS_BASE[7].name, desc: "HTML/CSS/JS practice project", href: REPOS_BASE[7].href },
+        {
+          title: "UzMU — Sirojiddinov",
+          description: "Sirojiddinov (UzMU) website. Live project.",
+          tags: [],
+          href: "https://uzmu-sirojiddinov.uz/",
+          linkLabel: "uzmu-sirojiddinov.uz",
+        },
+        {
+          title: "Zafar Fatkhullaev",
+          description: "Personal website of Zafar Fatkhullaev — Vertex CEO and frontend developer: projects, skills and contacts.",
+          tags: [],
+          href: "https://zafarvertex.uz/",
+          linkLabel: "zafarvertex.uz",
+        },
       ],
     },
     faq: {
@@ -568,10 +549,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
           a: "Frontend — React/Next.js and TypeScript, backend — Node.js, Python and SQL. I pick the stack for the task, not the other way around.",
         },
         {
-          q: "Can I see the code?",
-          a: "Yes, all projects and repos are public on GitHub — link's in the header.",
-        },
-        {
           q: "What's the fastest way to reach you?",
           a: "Telegram — I respond fastest there.",
         },
@@ -582,7 +559,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       heading: "Let's work together",
       body: "Open for projects and proposals — message me on Telegram, I respond fastest there.",
       telegram: "@noo_neeme1",
-      github: "Donik-ux",
     },
     footer: "Doniyor — Next.js · Tailwind CSS",
     chooserPrompt: "Выберите язык / Tilni tanlang / Choose language",

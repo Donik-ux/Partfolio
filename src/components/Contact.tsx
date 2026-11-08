@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/lib/LanguageContext";
-import { GitHubIcon, TelegramIcon } from "./icons";
+import { TelegramIcon } from "./icons";
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -28,15 +28,6 @@ export default function Contact() {
           >
             <TelegramIcon className="size-4" />
             {t.contact.telegram}
-          </a>
-          <a
-            href="https://github.com/Donik-ux"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 rounded-sm border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
-          >
-            <GitHubIcon className="size-4" />
-            {t.contact.github}
           </a>
         </div>
       </div>

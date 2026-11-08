@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
-import { GitHubIcon, TelegramIcon } from "./icons";
+import { TelegramIcon } from "./icons";
 
 export default function Hero() {
   const { t } = useLanguage();
 
   return (
+    <div className="relative">
+    <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" aria-hidden="true" />
     <section
       id="top"
-      className="mx-auto grid max-w-5xl gap-14 px-6 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1fr_248px] lg:items-start lg:gap-20"
+      className="relative mx-auto grid max-w-5xl gap-14 px-6 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1fr_248px] lg:items-start lg:gap-20"
     >
       <div className="reveal max-w-xl">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal">
@@ -38,15 +40,6 @@ export default function Hero() {
             <TelegramIcon className="size-4" />
             {t.hero.ctaTelegram}
           </a>
-          <a
-            href="https://github.com/Donik-ux"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 rounded-sm border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
-          >
-            <GitHubIcon className="size-4" />
-            {t.hero.ctaGithub}
-          </a>
         </div>
       </div>
 
@@ -71,5 +64,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </div>
   );
 }
